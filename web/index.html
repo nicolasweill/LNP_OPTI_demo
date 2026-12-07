@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apprentissage actif bayésien — LNP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=Hanken+Grotesk:wght@300;400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun/style.css">
+</head>
+<body>
+<canvas id="fond-lnp"></canvas>
+<div class="voile"></div>
+
+<header class="barre">
+  <div class="marque">
+    <button type="button" class="logo-texte" id="retour-projets"
+            title="Revenir au choix du projet">LNP<span>·</span>OPTI</button>
+    <div class="logos">
+      <img src="assets/rimuhc-white.png" alt="Institut de recherche du Centre universitaire de santé McGill">
+      <div class="separateur-v"></div>
+      <img src="assets/ets-2026-white.png" alt="École de technologie supérieure">
+    </div>
+  </div>
+  <div class="rangee" id="barre-projet" style="gap:14px"></div>
+  <div class="langue" role="group" aria-label="Language" data-no-i18n>
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ choix du projet ============================ -->
+<div class="page" id="ecran-projets">
+  <div class="colonne" style="gap:14px;max-width:820px">
+    <div class="surtitre">Apprentissage actif bayésien</div>
+    <h1>Choisissez un projet</h1>
+    <p>Un projet rassemble vos conditions expérimentales, votre design de plaque et toutes les mesures
+    importées. Le modèle apprend des mesures d’un projet pour proposer la plaque suivante.</p>
+  </div>
+  <div id="erreurs-projets"></div>
+  <div class="grille g2" id="liste-projets"></div>
+
+  <div class="carte">
+    <h3>Nouveau projet</h3>
+    <p>Un projet neuf part sans aucune mesure : vous saisissez vos conditions expérimentales à
+    l’onglet 01, puis vous importez votre export Incucyte avec le design de plaque correspondant.</p>
+    <div class="grille g2">
+      <div class="champ"><label>Nom du projet</label><input type="text" id="np-nom" placeholder="ex. Criblage lipides ionisables — HepG2"></div>
+      <div class="champ"><label>Description (facultatif)</label><input type="text" id="np-desc" placeholder="ce que la campagne cherche à optimiser"></div>
+    </div>
+    <div class="rangee"><button class="action" id="np-creer">Créer le projet</button></div>
+  </div>
+</div>
+
+<!-- ============================ application ============================ -->
+<div class="page" id="ecran-app" hidden>
+  <div class="colonne" style="gap:12px;max-width:860px">
+    <div class="surtitre" id="app-surtitre"></div>
+    <h1 id="titre-etape"></h1>
+    <p id="intro-etape"></p>
+  </div>
+
+  <nav class="fil" id="fil"></nav>
+  <div id="erreurs"></div>
+
+  <!-- ---------------- 01 ---------------- -->
+  <section class="etape" data-etape="1" hidden>
+    <div class="carte">
+      <h3>Conditions expérimentales initiales</h3>
+      <p>Téléchargez le modèle, remplissez-le, redéposez-le. Il donne la valeur par défaut de chaque
+      paramètre — celle qui s’applique quand le paramètre n’est pas un axe d’optimisation actif.
+      Le bloc vert du modèle vous laisse déclarer vos propres paramètres : l’outil n’est pas limité
+      au tampon.</p>
+      <div class="rangee">
+        <a class="action" id="dl-base" href="#">Télécharger le modèle à remplir (.xlsx)</a>
+        <span class="faible" id="etat-base"></span>
+      </div>
+      <div id="fichier-base" class="colonne"></div>
+      <div id="boite-depot-base">
+        <label class="depot" id="depot-base">
+          <input type="file" accept=".xlsx,.xlsm" style="display:none">
+          Glissez ici le modèle rempli, ou cliquez pour le choisir
+        </label>
+      </div>
+      <div id="rapport-base" class="colonne"></div>
+    </div>
+
+    <div class="carte">
+      <h3>Métrique d’efficacité</h3>
+      <div id="choix-metrique"></div>
+      <div class="faible">Les trois métriques sont calculées à l’import : changer d’avis ne demande
+      pas de réimporter les classeurs.</div>
+    </div>
+
+    <div class="carte">
+      <h3>Résultats et design de plate</h3>
+      <p>Un seul classeur : les deux feuilles de l’export Incucyte, la grille 8 × 12 des codes de
+      puits et les tables qui disent ce que vaut chaque position du code. L’application le vérifie
+      avant de l’enregistrer.</p>
+      <div class="rangee rangee-bas">
+        <a class="action" id="dl-plaque">Télécharger le modèle à remplir (.xlsx)</a>
+        <div class="champ" style="max-width:220px"><label>Nom du lot</label>
+          <input type="text" id="lot-plaque" placeholder="ex. plaque-2026-03"></div>
+      </div>
+      <div id="liste-plaques" class="colonne"></div>
+      <div class="rangee">
+        <button class="action" id="ajouter-plaque" data-libre="1">Ajouter un ou plusieurs classeurs</button>
+      </div>
+      <label class="depot" id="depot-plaque">
+        <input type="file" accept=".xlsx,.xlsm" multiple style="display:none">
+        Glissez ici un ou plusieurs classeurs remplis, ou cliquez pour les choisir
+      </label>
+      <div class="faible">Déposez-en autant que vous avez de plaques, en une fois ou l’une après
+      l’autre : chacune ajoute ses conditions au projet sous son propre nom de lot.</div>
+      <div id="rapport-plaque" class="colonne"></div>
+    </div>
+  </section>
+
+  <!-- ---------------- 02 ---------------- -->
+  <section class="etape" data-etape="2" hidden>
+    <div class="carte serree">
+      <div class="barre-controles" id="controles-mesures"></div>
+      <div id="f-mesures" class="figure"></div>
+    </div>
+    <div class="carte serree">
+      <div class="entre">
+        <div class="etiquette">Le modèle prédit-il mieux que la moyenne ?</div>
+        <span class="faible" id="resume-modele"></span>
+      </div>
+      <div class="barre-controles" id="choix-lignee-modele" style="margin:8px 0 10px"></div>
+      <div id="validation"></div>
+      <details id="details-modele">
+        <summary>Hyperparamètres du noyau, et pourquoi un Q² faible est attendu</summary>
+        <div class="colonne" style="padding-top:12px">
+          <div id="hyper"></div>
+          <div class="faible">Un Q² proche de 0 sur l’efficacité de transfection est attendu
+          quand le bruit de lot dépasse l’écart entre conditions : il plafonne le Q² atteignable.
+          La plaque proposée sert alors surtout à réduire l’incertitude.</div>
+          <div id="f-diagnostic" class="figure"></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ---------------- 03 ---------------- -->
+  <section class="etape" data-etape="3" hidden>
+    <div id="n3" class="n3"></div>
+  </section>
+
+  <!-- ---------------- 04 ---------------- -->
+  <section class="etape" data-etape="4" hidden>
+    <div id="avertissements" class="colonne"></div>
+    <div class="carte">
+      <h3>Cartes de l’espace de conception</h3>
+      <div class="faible" id="modele-utilise"></div>
+      <div id="f-cartes" class="figure"></div>
+    </div>
+    <div class="carte">
+      <h3>Plan de la plaque</h3>
+      <div id="f-plaque" class="figure"></div>
+      <hr class="trait">
+      <div class="rangee">
+        <a class="action" id="l-plan" href="#" style="text-decoration:none">Télécharger le plan (.xlsx)</a>
+        <a class="action secondaire" id="l-demo" href="#" style="text-decoration:none">Export Incucyte simulé (démo)</a>
+        <button class="action secondaire" id="b-reproposer">Re-générer</button>
+      </div>
+      <div class="faible">Le plan se télécharge au format du modèle : feuilles GCU et Confluence à remplacer
+      par l’export Incucyte, et feuille Plate design déjà remplie. Le classeur complété se redépose tel
+      quel à l’étape 05 : le design est relu en même temps que les mesures.</div>
+    </div>
+    <div class="carte">
+      <h3>Conditions proposées</h3>
+      <div id="propositions"></div>
+    </div>
+  </section>
+
+  <!-- ---------------- 05 ---------------- -->
+  <section class="etape" data-etape="5" hidden>
+    <div class="carte">
+      <h3>Déposez la plaque mesurée</h3>
+      <p>L’application calcule l’AUC normalisée par la confluence et la toxicité de chaque condition,
+      puis ré-ajuste les processus gaussiens.</p>
+      <p>Un seul classeur, au format du modèle : feuilles GCU, Confluence et Plate design.</p>
+      <div class="rangee">
+        <div class="champ" style="max-width:220px"><label>Nom du lot</label>
+          <input type="text" id="lot-retour" placeholder="ex. plaque-2026-03"></div>
+      </div>
+      <label class="depot" id="depot-retour">
+        <input type="file" accept=".xlsx,.xlsm" style="display:none">
+        Glissez ici le classeur de la plaque mesurée, ou cliquez pour le choisir
+      </label>
+      <div id="rapport-retour" class="colonne"></div>
+    </div>
+    <div class="carte" id="carte-bilan" hidden>
+      <h3>Bilan de la plaque</h3>
+      <div id="bilan"></div>
+    </div>
+    <div class="carte">
+      <h3>Historique de la session</h3>
+      <div id="journal"></div>
+      <div class="rangee"><button class="action" id="b-suivante">Générer la plate suivante</button></div>
+    </div>
+  </section>
+
+  <div class="nav-bas">
+    <button class="action secondaire" id="b-prec">← Étape précédente</button>
+    <span id="occupe" class="chargement cache"></span>
+    <button class="action" id="b-suiv">Étape suivante →</button>
+  </div>
+</div>
+</main>
+
+<footer class="pied">
+  <div class="sources">
+    Données et modèles de la littérature :
+    <b>LNPDB</b> — E. Collins, dépôt <span class="mono">evancollins1/LNPDB</span> (licence MIT) ·
+    <b>LiON</b> — J. Witten <i>et al.</i>, <i>Nature Biotechnology</i> (2025), dépôt
+    <span class="mono">jswitten/LNP_ML</span> ·
+    <b>LNP Atlas</b> — J. Song, S. Baek, J. Seo, <i>Scientific Data</i> 13:139 (2026).
+  </div>
+</footer>
+
+<script src="commun/i18n.js"></script>
+<script src="commun/fond.js"></script>
+<script src="commun/bal.js"></script>
+<script src="commun/app.js"></script>
+</body>
+</html>

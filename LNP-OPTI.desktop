@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=LNP-OPTI
+Comment=Bayesian active learning for LNP formulation plates
+Exec=sh -c 'cd "$(dirname "%k")" && exec ./lancer.sh'
+Terminal=true
+Categories=Science;Education;

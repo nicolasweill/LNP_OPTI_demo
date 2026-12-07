@@ -1,0 +1,818 @@
+{
+ "exact": {
+  "Apprentissage actif bayésien — LNP": "Bayesian active learning — LNP",
+  "Revenir au choix du projet": "Back to project selection",
+  "Institut de recherche du Centre universitaire de santé McGill": "Research Institute of the McGill University Health Centre",
+  "École de technologie supérieure": "École de technologie supérieure",
+  "Apprentissage actif bayésien": "Bayesian active learning",
+  "Choisissez un projet": "Choose a project",
+  "Un projet rassemble vos conditions expérimentales, votre design de plaque et toutes les mesures importées. Le modèle apprend des mesures d'un projet pour proposer la plaque suivante.": "A project gathers your experimental conditions, your plate design and all the imported measurements. The model learns from a project's measurements to propose the next plate.",
+  "Nouveau projet": "New project",
+  "Un projet neuf part sans aucune mesure : vous saisissez vos conditions expérimentales à l'onglet 01, puis vous importez votre export Incucyte avec le design de plaque correspondant.": "A new project starts with no measurements: you enter your experimental conditions in tab 01, then import your Incucyte export together with the matching plate design.",
+  "Nom du projet": "Project name",
+  "Description (facultatif)": "Description (optional)",
+  "ex. Criblage lipides ionisables — HepG2": "e.g. Ionizable lipid screen — HepG2",
+  "ce que la campagne cherche à optimiser": "what the campaign aims to optimize",
+  "Créer le projet": "Create project",
+  "Ouvrir": "Open",
+  "Supprimer": "Delete",
+  "par défaut": "default",
+  "Aucune description.": "No description.",
+  "aucune lignée": "no cell line",
+  "Donnez un nom au projet.": "Give the project a name.",
+  "Démo — effet du tampon (données simulées)": "Demo — buffer effect (simulated data)",
+  "Les 24 formulations de tampon mesurées sur HeLa, IHH et MDA-MB-231. Lipides SM-102 / DSPC / cholestérol / DMG-PEG2000 fixes.": "The 24 buffer formulations measured on HeLa, IHH and MDA-MB-231. Lipids fixed: SM-102 / DSPC / cholesterol / DMG-PEG2000.",
+  "Informations initiales": "Initial information",
+  "Données et modèles": "Data and models",
+  "Nouvelle plate": "New plate",
+  "Proposition": "Proposal",
+  "Retour des résultats": "Results feedback",
+  "Les conditions et les mesures du projet": "The project's conditions and measurements",
+  "Décrivez vos formulations, choisissez la métrique d'efficacité, saisissez le design de plaque et importez vos résultats Incucyte.": "Describe your formulations, choose the efficacy metric, enter the plate design and import your Incucyte results.",
+  "Ce que le modèle sait déjà": "What the model already knows",
+  "Les mesures disponibles, sur les paramètres que vous choisissez d'afficher, et la qualité de prédiction du processus gaussien.": "The available measurements, on the parameters you choose to display, and the prediction quality of the Gaussian process.",
+  "Préparer la prochaine plaque": "Prepare the next plate",
+  "Lignée, paramètres à faire varier, et partage des 96 puits entre exploration, optimisation et contrôles.": "Cell line, parameters to vary, and how the 96 wells are shared between exploration, optimization and controls.",
+  "La plaque proposée": "The proposed plate",
+  "Où mesurer, et pourquoi : cartes de l'espace de conception, conditions retenues et plan de pipetage.": "Where to measure, and why: design-space maps, selected conditions and pipetting plan.",
+  "Boucler l'apprentissage": "Close the learning loop",
+  "Déposez la plaque mesurée : le modèle se ré-ajuste et proposera une plaque différente.": "Drop the measured plate: the model refits itself and will propose a different plate.",
+  "← Étape précédente": "← Previous step",
+  "Étape suivante →": "Next step →",
+  "Générer la plate": "Generate the plate",
+  "Générer la plate suivante": "Generate the next plate",
+  "Conditions expérimentales initiales": "Initial experimental conditions",
+  "Téléchargez le modèle, remplissez-le, redéposez-le. Il donne la valeur par défaut de chaque paramètre — celle qui s'applique quand le paramètre n'est pas un axe d'optimisation actif. Le bloc vert du modèle vous laisse déclarer vos propres paramètres : l'outil n'est pas limité au tampon.": "Download the template, fill it in, drop it back. It gives the default value of each parameter — the one that applies when the parameter is not an active optimization axis. The template's green block lets you declare your own parameters: the tool is not limited to the buffer.",
+  "Télécharger le modèle à remplir (.xlsx)": "Download the template to fill in (.xlsx)",
+  "Glissez ici le modèle rempli, ou cliquez pour le choisir": "Drop the filled template here, or click to choose it",
+  "Métrique d'efficacité": "Efficacy metric",
+  "Les trois métriques sont calculées à l'import : changer d'avis ne demande pas de réimporter les classeurs.": "All three metrics are computed at import: changing your mind does not require re-importing the workbooks.",
+  "Grandeur à maximiser": "Quantity to maximize",
+  "Résultats et design de plate": "Results and plate design",
+  "Un seul classeur : les deux feuilles de l'export Incucyte, la grille 8 × 12 des codes de puits et les tables qui disent ce que vaut chaque position du code. L'application le vérifie avant de l'enregistrer.": "A single workbook: the two sheets of the Incucyte export, the 8 × 12 grid of well codes and the tables saying what each code position means. The application checks it before saving it.",
+  "Nom du lot": "Batch name",
+  "ex. plaque-2026-03": "e.g. plate-2026-03",
+  "Ajouter un ou plusieurs classeurs": "Add one or more workbooks",
+  "Glissez ici un ou plusieurs classeurs remplis, ou cliquez pour les choisir": "Drop one or more filled workbooks here, or click to choose them",
+  "Déposez-en autant que vous avez de plaques, en une fois ou l'une après l'autre : chacune ajoute ses conditions au projet sous son propre nom de lot.": "Drop as many as you have plates, all at once or one after the other: each one adds its conditions to the project under its own batch name.",
+  "aucune formulation de base enregistrée": "no base formulation saved",
+  "télécharger ce classeur": "download this workbook",
+  "Remplacer": "Replace",
+  "Retirer": "Remove",
+  "✓ Enregistré — ": "✓ Saved — ",
+  "✓ Valide — ": "✓ Valid — ",
+  "✕ Refusé — ": "✕ Rejected — ",
+  "Corrigez le classeur puis redéposez-le.": "Fix the workbook, then drop it again.",
+  "Enregistrer dans le projet": "Save to the project",
+  "Annuler": "Cancel",
+  "vérification du classeur…": "checking the workbook…",
+  "Mo": "MB",
+  "ko": "kB",
+  "toutes lignées": "all cell lines",
+  "Mesures": "Measurements",
+  "Lignée": "Cell line",
+  "Modèle": "Model",
+  "Col. 1": "Col. 1",
+  "Col. 2": "Col. 2",
+  "rien de fixe": "nothing fixed",
+  "toutes": "all",
+  "aucun": "none",
+  "Variable fixe, affichée dans le titre": "Fixed variable, shown in the title",
+  "Valeur retenue": "Selected value",
+  "Axe des abscisses": "X axis",
+  "Axe des ordonnées": "Y axis",
+  "Lignée dont on évalue le modèle": "Cell line whose model is evaluated",
+  "Le modèle prédit-il mieux que la moyenne ?": "Does the model predict better than the mean?",
+  "Hyperparamètres du noyau, et pourquoi un Q² faible est attendu": "Kernel hyperparameters, and why a low Q² is expected",
+  "Un Q² proche de 0 sur l'efficacité de transfection est attendu quand le bruit de lot dépasse l'écart entre conditions : il plafonne le Q² atteignable. La plaque proposée sert alors surtout à réduire l'incertitude.": "A Q² close to 0 on transfection efficiency is expected when batch noise exceeds the spread between conditions: it caps the attainable Q². The proposed plate then mainly serves to reduce uncertainty.",
+  "efficacité de transfection": "transfection efficiency",
+  "toxicité": "toxicity",
+  "grandeur": "quantity",
+  "couverture 90 %": "90 % coverage",
+  "|z| moyen": "mean |z|",
+  "rendu de la figure…": "rendering the figure…",
+  "Cercle rouge : toxicité au-dessus du seuil. ×n : conditions superposées, moyennées.": "Red circle: toxicity above the threshold. ×n: overlapping conditions, averaged.",
+  "Validation croisée « une condition laissée de côté » : mesuré en abscisse, prédit en ordonnée, barres = intervalle à 90 % incluant le bruit.": "Leave-one-condition-out cross-validation: measured on the x axis, predicted on the y axis, bars = 90 % interval including noise.",
+  "Colonnes : TE prédit, incertitude, P(survie), EI contrainte. Cercles : conditions déjà mesurées ; symboles colorés : conditions proposées ; cadre en tirets : domaine déjà mesuré (au-delà, le modèle extrapole).": "Columns: predicted TE, uncertainty, P(survival), constrained EI. Circles: conditions already measured; coloured symbols: proposed conditions; dashed frame: domain already measured (beyond it, the model extrapolates).",
+  "Plan de la plaque de 96 puits et table des conditions proposées. En disposition randomisée, les réplicats d'une condition ne partagent ni rangée ni colonne quand c'est possible.": "Layout of the 96-well plate and table of proposed conditions. With randomized layout, replicates of a condition share neither row nor column when possible.",
+  "Lignée cellulaire": "Cell line",
+  "aucune lignée mesurée": "no cell line measured",
+  "Un modèle est ajusté par lignée : les mesures des autres lignées ne sont pas mélangées.": "One model is fitted per cell line: measurements from other cell lines are not mixed.",
+  "Auto (le meilleur modèle)": "Auto (the best model)",
+  "Modèle de la plate": "Plate model",
+  "Auto compare les modèles disponibles sur le Q² LOO de l'efficacité de transfection et retient le meilleur (le modèle local à égalité). Le choix est fait à la génération de la plate.": "Auto compares the available models on the LOO Q² of transfection efficiency and keeps the best one (the local model on a tie). The choice is made when the plate is generated.",
+  "Paramètres à varier": "Parameters to vary",
+  "Le modèle fera varier ces paramètres dans les conditions proposées. Les autres restent à leur valeur habituelle dans le projet.": "The model will vary these parameters in the proposed conditions. The others stay at their usual value in the project.",
+  "Aucun paramètre ne varie dans les mesures de cette lignée : le modèle n'a aucun axe sur lequel apprendre.": "No parameter varies in this cell line's measurements: the model has no axis to learn from.",
+  "Remplissage de la plaque": "Plate filling",
+  "Poids exploration": "Exploration weight",
+  "Poids optimisation": "Optimization weight",
+  "Poids contrôles": "Controls weight",
+  "Seuil de toxicité admis": "Accepted toxicity threshold",
+  "Écart-type de lot supposé (log10)": "Assumed batch standard deviation (log10)",
+  "Variation attendue entre deux productions identiques. C'est l'hypothèse la plus lourde du modèle : elle dit quelle part de l'écart entre conditions est du bruit. Trop haute, le modèle conclut que rien ne varie ; trop basse, il prend le bruit pour du signal. 0,22 est la valeur par défaut déterminée avec de premières données de test.": "Expected variation between two identical productions. This is the model's heaviest assumption: it says how much of the gap between conditions is noise. Too high, the model concludes that nothing varies; too low, it mistakes noise for signal. 0.22 is the default value determined with initial test data.",
+  "Puits de contrôle": "Control wells",
+  "vide = selon le poids": "empty = according to the weight",
+  "Réplicats par condition": "Replicates per condition",
+  "Re-productions de lot": "Batch re-productions",
+  "Disposition des puits": "Well layout",
+  "randomisée (réplicats dispersés)": "randomized (replicates scattered)",
+  "blocs (réplicats côte à côte)": "blocks (replicates side by side)",
+  "Graine aléatoire": "Random seed",
+  "Puits": "Wells",
+  "Contrôles": "Controls",
+  "Conditions": "Conditions",
+  "Optimisation": "Optimization",
+  "Exploration": "Exploration",
+  "Puits vides": "Empty wells",
+  "Les re-productions de lot re-testent une bonne condition déjà mesurée avec une nouvelle production : c'est la seule façon de réduire le bruit de lot.": "Batch re-productions re-test a good, already-measured condition with a new production: it is the only way to reduce batch noise.",
+  "Cartes de l'espace de conception": "Design-space maps",
+  "Plan de la plaque": "Plate layout",
+  "Télécharger le plan (.xlsx)": "Download the layout (.xlsx)",
+  "Exporter le rapport (.xlsx)": "Export report (.xlsx)",
+  "jeux de la littérature absents : à déposer dans donnees/litterature/ (voir le README)": "literature datasets missing: place them in donnees/litterature/ (see the README)",
+  "Export Incucyte simulé (démo)": "Simulated Incucyte export (demo)",
+  "Re-générer": "Regenerate",
+  "Le plan se télécharge au format du modèle : feuilles GCU et Confluence à remplacer par l'export Incucyte, et feuille Plate design déjà remplie. Le classeur complété se redépose tel quel à l'étape 05 : le design est relu en même temps que les mesures.": "The layout downloads in the template format: GCU and Confluence sheets to replace with the Incucyte export, and a Plate design sheet already filled in. The completed workbook is dropped back as is in step 05: the design is read together with the measurements.",
+  "Conditions proposées": "Proposed conditions",
+  "Aucune plaque générée : revenez à l'étape 03.": "No plate generated: go back to step 03.",
+  "rôle": "role",
+  "hors domaine": "out of domain",
+  "oui": "yes",
+  "non": "no",
+  "TE prédit": "predicted TE",
+  "toxicité prédite": "predicted toxicity",
+  "P(survie)": "P(survival)",
+  "EI contrainte": "constrained EI",
+  "score exploration": "exploration score",
+  "optimisation": "optimization",
+  "re-production (nouveau lot)": "re-production (new batch)",
+  "contrôle": "control",
+  "puits vide": "empty well",
+  "Déposez la plaque mesurée": "Drop the measured plate",
+  "L'application calcule l'AUC normalisée par la confluence et la toxicité de chaque condition, puis ré-ajuste les processus gaussiens.": "The application computes the confluence-normalized AUC and the toxicity of each condition, then refits the Gaussian processes.",
+  "Un seul classeur, au format du modèle : feuilles GCU, Confluence et Plate design.": "A single workbook, in the template format: GCU, Confluence and Plate design sheets.",
+  "Glissez ici le classeur de la plaque mesurée, ou cliquez pour le choisir": "Drop the measured plate's workbook here, or click to choose it",
+  "Historique de la session": "Session history",
+  "Aucun retour de plaque dans cette session.": "No plate feedback in this session.",
+  "source": "source",
+  "lot": "batch",
+  "total": "total",
+  "enregistré": "saved",
+  "meilleur TE": "best TE",
+  "non (bac à sable)": "no (sandbox)",
+  "72 conditions de tampon (acétate et citrate, plan space-filling sur le pH et la concentration) sur HeLa, IHH et MDA-MB-231, avec des mesures SIMULÉES (aucune donnée réelle). Lipides SM-102 / DSPC / cholestérol / DMG-PEG2000 (50 : 10 : 38,5 : 1,5), constants : seuls l'espèce, le pH et la molarité du tampon varient.": "72 buffer conditions (acetate and citrate, space-filling over pH and concentration) on HeLa, IHH and MDA-MB-231, with SIMULATED measurements (no real data). Lipids SM-102 / DSPC / cholesterol / DMG-PEG2000 (50 : 10 : 38.5 : 1.5), constant: only the buffer species, pH and molarity vary.",
+  "LNP référence (pont)": "Reference LNP (bridge)",
+  "mRNA libre": "Free mRNA",
+  "vide": "empty",
+  "LNP de référence (pont)": "Reference LNP (bridge)",
+  "LNP dans l'eau": "LNP in water",
+  "Puits vide": "Empty well",
+  "TE prédit (log10)": "Predicted TE (log10)",
+  "incertitude (écart-type du GP)": "uncertainty (GP standard deviation)",
+  "P(toxicité sous le seuil)": "P(toxicity below threshold)",
+  "EI contrainte (où mesurer)": "Constrained EI (where to measure)",
+  "TE mesurée (log10)": "Measured TE (log10)",
+  "Toxicité mesurée": "Measured toxicity",
+  "aucune condition pour ce choix": "no condition for this choice",
+  "Aucun paramètre numérique ne varie dans les mesures affichées.": "No numeric parameter varies in the displayed measurements.",
+  "mesuré": "measured",
+  "prédit hors de l'échantillon (barres : intervalle à 90 %)": "predicted out-of-sample (bars: 90 % interval)",
+  "pH de formulation": "formulation pH",
+  "molarité du tampon (mM)": "buffer molarity (mM)",
+  "molarité (mM)": "molarity (mM)",
+  "espèce": "species",
+  "TE préd.": "pred. TE",
+  "P(surv.)": "P(surv.)",
+  "validation croisée du GP": "GP cross-validation",
+  "toutes lignées confondues": "all cell lines combined",
+  "MAE LOO": "LOO MAE",
+  "Q² LOO": "LOO Q²",
+  "RMSE LOO": "LOO RMSE",
+  "(2025), dépôt": "(2025), repository",
+  "Données et modèles de la littérature :": "Literature data and models:",
+  "— E. Collins, dépôt": "— E. Collins, repository",
+  "(licence MIT) ·": "(MIT licence) ·",
+  "— J. Witten": "— J. Witten",
+  "dépôt": "repository",
+  "— J. Song, S. Baek, J. Seo,": "— J. Song, S. Baek, J. Seo,",
+  "création du projet": "creating the project",
+  "ouverture du projet": "opening the project",
+  "ajustement du modèle": "fitting the model",
+  "enregistrement de la condition": "saving the condition",
+  "enregistrement du design": "saving the design",
+  "lecture du classeur": "reading the workbook",
+  "calcul de l'aperçu": "computing the preview",
+  "import et ré-ajustement": "importing and refitting",
+  "génération de la plate": "generating the plate",
+  "retrait du classeur": "removing the workbook",
+  "enregistrement et ré-ajustement": "saving and refitting",
+  "suppression": "deleting",
+  "Lipides": "Lipids",
+  "Tampon": "Buffer",
+  "Production": "Process",
+  "Autres paramètres": "Other parameters",
+  "Lipide ionisable": "Ionizable lipid",
+  "Lipide helper": "Helper lipid",
+  "Stérol": "Sterol",
+  "PEG-lipide": "PEG-lipid",
+  "Ratio — lipide ionisable": "Ratio — ionizable lipid",
+  "Ratio — helper": "Ratio — helper",
+  "Ratio — stérol": "Ratio — sterol",
+  "Ratio — PEG-lipide": "Ratio — PEG-lipid",
+  "Concentration lipidique totale": "Total lipid concentration",
+  "Espèce": "Species",
+  "Concentration": "Concentration",
+  "Type de mélangeur": "Mixer type",
+  "Ratio N/P": "N/P ratio",
+  "Le lipide ionisable porte la charge qui complexe l'ARNm et pilote l'échappement endosomal.": "The ionizable lipid carries the charge that complexes the mRNA and drives endosomal escape.",
+  "Espèce chimique du tampon de formulation.": "Chemical species of the formulation buffer.",
+  "Molarité du tampon. Traitée en log10 : l'écart 25 → 50 mM compte comme 50 → 100.": "Buffer molarity. Handled in log10: the gap 25 → 50 mM counts as 50 → 100.",
+  "pH de formulation, mesuré dans la phase aqueuse avant mélange.": "Formulation pH, measured in the aqueous phase before mixing.",
+  "Débit total à travers la puce.": "Total flow rate through the chip.",
+  "Rapport des débits aqueux : organique.": "Ratio of aqueous to organic flow rates.",
+  "Azotes ionisables par phosphate d'ARNm.": "Ionizable nitrogens per mRNA phosphate.",
+  "acétate": "acetate",
+  "AUC de la courbe d'expression, normalisée par la confluence (log10)": "AUC of the expression curve, normalized by confluence (log10)",
+  "GCU maximal normalisé par la confluence (log10)": "Maximum GCU normalized by confluence (log10)",
+  "GCU maximal brut (log10)": "Raw maximum GCU (log10)",
+  "Local (GP sur les mesures du projet)": "Local (GP on the project's measurements)",
+  "Littérature — LiON recalé": "Literature — recalibrated LiON",
+  "Littérature — forêt + ridge tampon": "Literature — forest + buffer ridge",
+  "Littérature — a priori d'effets": "Literature — effects prior",
+  "LiON recalé": "Recalibrated LiON",
+  "Forêt + ridge": "Forest + ridge",
+  "A priori d'effets": "Effects prior",
+  "Processus gaussien sur les seules mesures du projet.": "Gaussian process on the project's measurements only.",
+  "LiON : arbres extrêmes sur variables LNPDB + empreintes LiON, recalés (a + b·f) sur les mesures locales": "LiON: extra-trees on LNPDB variables + LiON fingerprints, recalibrated (a + b·f) on the local measurements",
+  "Forêt globale (variables LNPDB + chimie) + ridge local sur le tampon, recalés sur les mesures locales": "Global forest (LNPDB variables + chemistry) + local ridge on the buffer, recalibrated on the local measurements",
+  "A priori d'effets : pentes des rapports (lipide ionisable, helper, PEG) issues de la méta-analyse par ensembles appariés (LNPDB), sans arbre ; recalées par les mesures": "Effects prior: slopes of the ratios (ionizable lipid, helper, PEG) from the paired-set meta-analysis (LNPDB), no trees; recalibrated by the measurements",
+  " (littérature)": " (literature)",
+  "disponible": "available",
+  "Bilan de la plaque": "Plate assessment",
+  "Plaque": "Plate",
+  "Prédit contre mesuré": "Predicted versus measured",
+  "Contrôle qualité": "Quality control",
+  "Ce que la plaque a apporté": "What the plate brought",
+  "Plaque fiable": "Reliable plate",
+  "Plaque à interpréter avec réserve": "Plate to interpret with caution",
+  "Plaque douteuse": "Doubtful plate",
+  "OK": "OK",
+  "Attention": "Warning",
+  "Problème": "Problem",
+  "Non évalué": "Not assessed",
+  "Croissance des puits Media (CV)": "Media wells growth (CV)",
+  "Fenêtre du test (Z′)": "Assay window (Z′)",
+  "Dérive du pont (log10)": "Bridge drift (log10)",
+  "Bruit entre réplicats (écart-type, log10)": "Replicate noise (standard deviation, log10)",
+  "Effet de bord (bord − intérieur, log10)": "Edge effect (edge − interior, log10)",
+  "Semis suspect (part des puits)": "Suspect seeding (share of wells)",
+  "OK jusqu'à 20 %": "OK up to 20 %",
+  "OK à partir de 0,5": "OK from 0.5",
+  "OK jusqu'à 1 écart-type de lot": "OK up to 1 batch standard deviation",
+  "OK jusqu'à 1,5 × le bruit supposé": "OK up to 1.5 × the assumed noise",
+  "Attention au-delà de 2 erreurs-types": "Warning beyond 2 standard errors",
+  "OK jusqu'à 10 %": "OK up to 10 %",
+  "pont contre mRNA libre": "bridge versus free mRNA",
+  "il faut ≥ 3 puits de pont et de mRNA libre": "needs ≥ 3 bridge and free mRNA wells",
+  "aucune plaque précédente avec un pont": "no previous plate with a bridge",
+  "pas de pont mesuré": "no bridge measured",
+  "moins de 2 puits": "fewer than 2 wells",
+  "trop peu de puits": "too few wells",
+  "indicateur": "indicator",
+  "valeur": "value",
+  "état": "status",
+  "repère": "guide",
+  "détail": "detail",
+  "biais": "bias",
+  "ρ de Spearman": "Spearman ρ",
+  "Q² prospectif": "Prospective Q²",
+  "MAE (TE)": "MAE (TE)",
+  "TE prédit moyen": "mean predicted TE",
+  "TE mesuré moyen": "mean measured TE",
+  "meilleur TE mesuré": "best measured TE",
+  "condition": "condition",
+  "TE mesuré": "measured TE",
+  "toxicité mesurée": "measured toxicity",
+  "puits": "wells",
+  "TE moyen (log10)": "mean TE (log10)",
+  "écart-type": "standard deviation",
+  "croissance": "growth",
+  "CV croissance": "growth CV",
+  "Contrôles de la plaque": "Plate controls",
+  "Les lignes surlignées s'écartent de plus de deux incertitudes de la prédiction.": "Highlighted rows deviate from the prediction by more than two uncertainties.",
+  "Aucune plaque proposée n'est enregistrée pour ce projet : le bilan prédictif n'est pas disponible. Générez la plate à l'étape 03 avant de la mesurer.": "No proposed plate is saved for this project: the predictive assessment is not available. Generate the plate in step 03 before measuring it.",
+  "Meilleur TE prédit": "Best predicted TE",
+  "Meilleur TE mesuré (faisable)": "Best measured TE (feasible)",
+  "Incertitude moyenne du TE": "Mean TE uncertainty",
+  "Incertitude moyenne de la toxicité": "Mean toxicity uncertainty",
+  "Q² LOO du TE": "LOO Q² of TE",
+  "Q² LOO de la toxicité": "LOO Q² of toxicity",
+  "MAE LOO du TE": "LOO MAE of TE",
+  "Conditions du modèle": "Model conditions",
+  "Pente du modèle global": "Global-model slope",
+  "confiance accordée à la littérature": "trust placed in the literature",
+  "aucune condition faisable": "no feasible condition",
+  "Incertitude moyenne : sur une même grille de conditions candidates, avant et après la plaque.": "Mean uncertainty: on the same grid of candidate conditions, before and after the plate.",
+  "Pas de modèle ajusté avant cette plaque : l'apport ne peut pas être comparé.": "No model was fitted before this plate: the contribution cannot be compared.",
+  "Mesuré en abscisse, prédit avant la mesure en ordonnée ; barres = intervalle à 90 % d'une nouvelle observation. Sur la diagonale : bien prédit. Les conditions étiquetées s'écartent de plus de deux incertitudes : ce sont celles qui apprennent le plus au modèle.": "Measured on the x axis, predicted before the measurement on the y axis; bars = 90 % interval of a new observation. On the diagonal: well predicted. Labelled conditions deviate by more than two uncertainties: they are the ones that teach the model most.",
+  "Aucune condition proposée n'a été retrouvée dans cette plaque.": "No proposed condition was found in this plate.",
+  "prédit avant la mesure (barres : intervalle à 90 %)": "predicted before the measurement (bars: 90 % interval)",
+  "aucun bilan : importez une plaque mesurée à l'étape 05.": "no assessment: import a measured plate in step 05.",
+  "Les lignes surlignées s'écartent de plus de deux incertitudes de la prédiction. Triées de la plus surprenante à la mieux prédite.": "Highlighted rows deviate from the prediction by more than two uncertainties. Sorted from most surprising to best predicted.",
+  "Le serveur de l'application ne répond pas : relancez l'application, puis rechargez la page.": "The application server is not responding: restart the application, then reload the page.",
+  "Cartes avant / après": "Before / after maps",
+  "TE prédit avant": "Predicted TE before",
+  "TE prédit après": "Predicted TE after",
+  "Différence de TE (après − avant)": "TE difference (after − before)",
+  "Changement d'incertitude (après − avant)": "Change in uncertainty (after − before)",
+  "TE prédit avant et après": "Predicted TE before and after",
+  "Incertitude du modèle (écart-type)": "Model uncertainty (standard deviation)",
+  "avant": "before",
+  "après": "after",
+  "pas de cartes avant / après pour ce bilan : le modèle n'avait pas d'axe continu, ou la plaque a été importée avant leur ajout.": "no before / after maps for this assessment: the model had no continuous axis, or the plate was imported before maps were added.",
+  "Le TE prédit par le modèle avant et après la plaque, sur la même grille. Points : conditions mesurées, colorées par leur TE mesuré sur la même échelle que le fond : un point de la couleur du fond était bien prédit. Différence : rouge = la prédiction a monté, bleu = elle a baissé. Incertitude : bleu = le modèle est plus sûr de lui. Les points noirs marquent où la plaque a mesuré.": "The TE predicted by the model before and after the plate, on the same grid. Points: measured conditions, coloured by their measured TE on the same scale as the background: a point the colour of the background was well predicted. Difference: red = the prediction went up, blue = it went down. Uncertainty: blue = the model is more certain. Black dots mark where the plate measured.",
+  "Mesure": "Measure",
+  "Avant": "Before",
+  "Relatif à la plus grande valeur": "Relative to the larger value",
+  "Après": "After",
+  "Variation": "Change",
+  "Meilleures conditions": "Best conditions",
+  "Qualité de prédiction": "Prediction quality",
+  "Confiance": "Confidence",
+  "plus bas = meilleur": "lower is better",
+  "inchangé": "unchanged",
+  "→ inchangé": "→ unchanged",
+  "Partir d'un scénario": "Start from a scenario",
+  "Équilibré": "Balanced",
+  "Explorer": "Explore",
+  "Affiner": "Refine",
+  "Prudent": "Cautious",
+  "Réglage par défaut du projet": "Project default",
+  "Cartographier l'espace d'abord": "Map the space first",
+  "Pousser les meilleures conditions": "Push the best conditions",
+  "Plus de références par plaque": "More references per plate",
+  "Ajuster la répartition": "Fine-tune the share",
+  "Faites glisser les poignées blanches pour vous éloigner du scénario, ou utilisez les flèches du clavier.": "Drag the white handles to move away from the scenario, or use the keyboard arrows.",
+  "Fin de la part d'exploration": "End of the exploration share",
+  "Fin de la part d'optimisation": "End of the optimization share",
+  "— Aucun —": "— None —",
+  "Paramètre 1": "Parameter 1",
+  "Ajouter un paramètre": "Add parameter",
+  "À quoi ressemble cette plaque": "What this plate looks like",
+  "Aperçu indicatif : l'implantation réelle des puits est générée à l'étape 04.": "Indicative preview: the actual well layout is generated in step 04.",
+  "Contrôle": "Control",
+  "Vide": "Empty",
+  "Réglages avancés": "Advanced settings",
+  "Afficher les réglages avancés": "Show advanced settings",
+  "Masquer les réglages avancés": "Hide advanced settings",
+  "Randomisée": "Randomized",
+  "Blocs": "Blocks",
+  "Hypothèses de bruit": "Noise assumptions",
+  "Modèle auto": "Auto model",
+  "Moins de réplicats": "Fewer replicates",
+  "Plus de réplicats": "More replicates",
+  "Moins de re-productions": "Fewer re-productions",
+  "Plus de re-productions": "More re-productions"
+ },
+ "regex": [
+  [
+   "(\\d+) réplicats",
+   "$1 replicates"
+  ],
+  [
+   "(\\d+) paramètre\\(s\\) à varier",
+   "$1 parameter(s) to vary"
+  ],
+  [
+   "Modèle : (.*)",
+   "Model: $1"
+  ],
+  [
+   "Aperçu des 96 puits : (\\d+) contrôles, (\\d+) × (\\d+) puits d'optimisation, (\\d+) × (\\d+) puits d'exploration, (\\d+) vides",
+   "Preview of the 96 wells: $1 controls, $2 × $3 optimization wells, $4 × $5 exploration wells, $6 empty"
+  ],
+  [
+   "(\\d+) conditions × (\\d+) réplicats, plus (\\d+) puits de contrôle\\.",
+   "$1 conditions × $2 replicates, plus $3 control wells."
+  ],
+  [
+   "Exploration (\\d+) %, optimisation (\\d+) %, contrôles (\\d+) %",
+   "exploration $1 %, optimization $2 %, controls $3 %"
+  ],
+  [
+   "Répartition des 96 puits : (.*)\\.",
+   "Share of the 96 wells: $1."
+  ],
+  [
+   "(.+) ✓",
+   "$1 ✓"
+  ],
+  [
+   "(.+) \\((\\d+) valeurs\\)",
+   "$1 ($2 values)"
+  ],
+  [
+   "Paramètre (\\d+) \\(facultatif\\)",
+   "Parameter $1 (optional)"
+  ],
+  [
+   "Varient aussi mais ne sont pas représentés : (.*)\\. Les conditions qui se superposent sont moyennées \\(×n\\)\\.",
+   "Also varying but not shown: $L1. Overlapping conditions are averaged (×n)."
+  ],
+  [
+   "Mesures du projet — (.*)",
+   "Project measurements — $1"
+  ],
+  [
+   "Efficacité de transfection : Q² LOO (\\S+), couverture 90 % = (\\d+) %",
+   "Transfection efficiency: LOO Q² $1, 90 % coverage = $2 %"
+  ],
+  [
+   "Toxicité : Q² LOO (\\S+), couverture 90 % = (\\d+) %",
+   "Toxicity: LOO Q² $1, 90 % coverage = $2 %"
+  ],
+  [
+   "(.*) : validation croisée — (.*)",
+   "$1: cross-validation — $2"
+  ],
+  [
+   "(.*) : validation croisée du GP",
+   "$1: GP cross-validation"
+  ],
+  [
+   "(.*) - AUC de la courbe d'expression, normalisée par la confluence \\(log10\\)",
+   "$1 - AUC of the expression curve, normalized by confluence (log10)"
+  ],
+  [
+   "(.*) - GCU maximal normalisé par la confluence \\(log10\\)",
+   "$1 - Maximum GCU normalized by confluence (log10)"
+  ],
+  [
+   "(.*) - GCU maximal brut \\(log10\\)",
+   "$1 - Raw maximum GCU (log10)"
+  ],
+  [
+   "(.*) - plaque proposée",
+   "$1 - proposed plate"
+  ],
+  [
+   "TE prédit : (.*)",
+   "Predicted TE: $1"
+  ],
+  [
+   "(.*) \\(cercle rouge : au-dessus du seuil\\)",
+   "$1 (red circle: above the threshold)"
+  ],
+  [
+   "Axes figés sur cette carte : (.*?)\\. Ces deux axes n'expliquent qu'une faible part de la variation apprise \\((\\S+) sur (\\S+) en log10\\) : la carte paraît uniforme, mais le modèle varie surtout selon les axes figés\\.",
+   "Axes fixed on this map: $1. These two axes explain only a small part of the learned variation ($2 out of $3 in log10): the map looks uniform, but the model mainly varies along the fixed axes."
+  ],
+  [
+   "Axes figés sur cette carte : (.*)\\.",
+   "Axes fixed on this map: $1."
+  ],
+  [
+   "(TE mesurée \\(log10\\)) (.+)",
+   "Measured TE (log10) $2"
+  ],
+  [
+   "(Toxicité mesurée) (.+)",
+   "Measured toxicity $2"
+  ],
+  [
+   "(.+) \\(littérature\\)",
+   "$1 (literature)"
+  ],
+  [
+   "(.+) × (\\d+)",
+   "$1 × $2"
+  ],
+  [
+   "(.+)…",
+   "$1…"
+  ],
+  [
+   "(\\d+) condition\\(s\\) mesurée\\(s\\)",
+   "$1 measured condition(s)"
+  ],
+  [
+   "lignées : (.*)",
+   "cell lines: $L1"
+  ],
+  [
+   "varient : (.*)",
+   "varying: $L1"
+  ],
+  [
+   "(\\d+) conditions",
+   "$1 conditions"
+  ],
+  [
+   "(\\d+) paramètre\\(s\\) renseigné\\(s\\)",
+   "$1 parameter(s) filled in"
+  ],
+  [
+   "(\\d+) déclaré\\(s\\) par vous",
+   "$1 declared by you"
+  ],
+  [
+   "(\\d+) paramètres",
+   "$1 parameters"
+  ],
+  [
+   "lot (.*)",
+   "batch $1"
+  ],
+  [
+   "(\\d+) plaque\\(s\\) importée\\(s\\)",
+   "$1 plate(s) imported"
+  ],
+  [
+   "(\\d+) paramètre\\(s\\) lus sur la feuille « (.*) »",
+   "$1 parameter(s) read from sheet “$2”"
+  ],
+  [
+   "(\\d+) paramètre\\(s\\) lus sur la feuille « (.*) », (\\d+) encore vide\\(s\\)",
+   "$1 parameter(s) read from sheet “$2”, $3 still empty"
+  ],
+  [
+   ", lignée (.*)",
+   ", cell line $1"
+  ],
+  [
+   "(\\d+) pas de temps sur (.*) h",
+   "$1 time points over $2 h"
+  ],
+  [
+   "conditions du projet : (\\d+) → (\\d+)",
+   "project conditions: $1 → $2"
+  ],
+  [
+   "(\\d+) condition\\(s\\), (\\d+) puits",
+   "$1 condition(s), $2 wells"
+  ],
+  [
+   "Lignée affichée — (\\d+) conditions",
+   "Cell line shown — $1 conditions"
+  ],
+  [
+   "vérification de (\\d+) classeurs…",
+   "checking $1 workbooks…"
+  ],
+  [
+   "Enregistrer les (\\d+) classeurs dans le projet",
+   "Save the $1 workbooks to the project"
+  ],
+  [
+   "Q² (\\S+) \\(TE\\) et (\\S+) \\(toxicité\\)",
+   "Q² $1 (TE) and $2 (toxicity)"
+  ],
+  [
+   "Modèles de la littérature indisponibles pour ce projet : (.*)",
+   "Literature models unavailable for this project: $1"
+  ],
+  [
+   "Modèles de la littérature indisponibles : (.*)",
+   "Literature models unavailable: $1"
+  ],
+  [
+   "le modèle de la littérature ne connaît que le tampon et les lipides ; ce projet fait aussi varier : (.*)",
+   "the literature model only knows the buffer and the lipids; this project also varies: $L1"
+  ],
+  [
+   "Pente du modèle global \\(log10 par écart-type de la littérature\\) : a priori (\\S+), après les mesures (\\S+) ± (\\S+)\\.",
+   "Global-model slope (log10 per literature standard deviation): prior $1, after the measurements $2 ± $3."
+  ],
+  [
+   "Modèle utilisé pour cette plate : (.*)",
+   "Model used for this plate: $1"
+  ],
+  [
+   "Pas encore optimisables \\(une seule valeur mesurée\\) : (.*)\\. Ils le deviendront dès qu'une plaque les fera varier\\.",
+   "Not yet optimizable (only one measured value): $L1. They will become so as soon as a plate varies them."
+  ],
+  [
+   "Nouveaux paramètres déclarés : (.*)\\. Ils deviendront optimisables dès qu'une plaque les fera varier\\.",
+   "New parameters declared: $1. They will become optimizable as soon as a plate varies them."
+  ],
+  [
+   "Modèle choisi automatiquement : (.*) \\(Q² LOO du TE — (.*)\\)\\.",
+   "Model chosen automatically: $1 (LOO Q² of TE — $2)."
+  ],
+  [
+   "Le modèle local ne connaît pas : (.*) — ces axes ne sont pas explorés\\.",
+   "The local model does not know: $L1 — these axes are not explored."
+  ],
+  [
+   "(\\d+) condition\\(s\\) proposée\\(s\\) hors du domaine déjà mesuré : le modèle y extrapole, l'incertitude est grande\\.",
+   "$1 proposed condition(s) outside the already-measured domain: the model extrapolates there, uncertainty is large."
+  ],
+  [
+   "(\\d+) condition\\(s\\) mesurée\\(s\\) pour cette lignée — il en faut au moins (\\d+)\\.",
+   "$1 measured condition(s) for this cell line — at least $2 are needed."
+  ],
+  [
+   "aucun paramètre ne varie dans les mesures de cette lignée\\.",
+   "no parameter varies in this cell line's measurements."
+  ],
+  [
+   "Supprimer définitivement le projet « (.*) » et toutes ses mesures \\?",
+   "Permanently delete the project “$1” and all its measurements?"
+  ],
+  [
+   "Retirer « (.*) » \\? Les (.*) conditions qu'il a apportées seront effacées du projet\\.",
+   "Remove “$1”? The $2 conditions it brought in will be erased from the project."
+  ],
+  [
+   "fichier illisible : (.*)",
+   "unreadable file: $1"
+  ],
+  [
+   "aucune ligne d'en-têtes reconnue dans la feuille « (.*) »\\. Repartez du modèle téléchargeable sans renommer les colonnes livrées\\.",
+   "no recognized header row in sheet “$1”. Start again from the downloadable template without renaming the supplied columns."
+  ],
+  [
+   "la ligne de valeurs est vide : renseignez la formulation de base\\.",
+   "the value row is empty: fill in the base formulation."
+  ],
+  [
+   "(\\d+) paramètre\\(s\\) sans valeur : (.*)",
+   "$1 parameter(s) without a value: $2"
+  ],
+  [
+   "colonne\\(s\\) nommée\\(s\\) mais vide\\(s\\), ignorée\\(s\\) : (.*)",
+   "column(s) named but empty, ignored: $1"
+  ],
+  [
+   "aucune valeur renseignée dans la feuille : rien à enregistrer\\.",
+   "no value filled in on the sheet: nothing to save."
+  ],
+  [
+   "« (.*) » : le code « (.*) » est absent de la table « (.*) »",
+   "“$1”: code “$2” is missing from table “$3”"
+  ],
+  [
+   "feuille de design de plate introuvable\\. Les feuilles du classeur sont : (.*)",
+   "plate design sheet not found. The workbook's sheets are: $1"
+  ],
+  [
+   "il faut une feuille GCU et une feuille confluence\\. Feuilles trouvées : (.*)",
+   "a GCU sheet and a confluence sheet are required. Sheets found: $1"
+  ],
+  [
+   "aucune grille 8 × 12 trouvée dans la feuille de design : il faut une ligne d'en-tête 1 à 12, puis huit rangées A à H\\.",
+   "no 8 × 12 grid found on the design sheet: a header row 1 to 12 is needed, then eight rows A to H."
+  ],
+  [
+   "aucune table de correspondance lue : tous les puits seront traités comme la formulation de base ou comme des contrôles\\.",
+   "no correspondence table read: all wells will be treated as the base formulation or as controls."
+  ],
+  [
+   "étiquette\\(s\\) sans trait d'union et hors de la liste des contrôles, traitée\\(s\\) comme des contrôles : (.*)",
+   "label(s) without a hyphen and outside the controls list, treated as controls: $1"
+  ],
+  [
+   "(\\d+) puits « (.*) » dans le design : il en faut au moins 3\\. Sans eux la toxicité n'a pas de référence de croissance\\.",
+   "$1 “$2” well(s) in the design: at least 3 are needed. Without them toxicity has no growth reference."
+  ],
+  [
+   "aucune condition expérimentale dans le design : seuls des contrôles ont été lus\\.",
+   "no experimental condition in the design: only controls were read."
+  ],
+  [
+   "la lignée cellulaire n'est pas renseignée dans la feuille de design\\.",
+   "the cell line is not filled in on the design sheet."
+  ],
+  [
+   "lecture des mesures : (.*)",
+   "reading the measurements: $1"
+  ],
+  [
+   "(\\d+) condition\\(s\\) sans aucun paramètre renseigné : elles seront ignorées par le modèle",
+   "$1 condition(s) with no parameter filled in: they will be ignored by the model"
+  ],
+  [
+   "(\\d+) puits sans aucune mesure, ignoré\\(s\\) : (.*)",
+   "$1 well(s) with no measurement, ignored: $2"
+  ],
+  [
+   "session inconnue ou expirée : rechargez la page",
+   "unknown or expired session: reload the page"
+  ],
+  [
+   "aucun fichier reçu",
+   "no file received"
+  ],
+  [
+   "✕ Refusé — (.*)",
+   "✕ Rejected — $1"
+  ],
+  [
+   "✓ Valide — (.*)",
+   "✓ Valid — $1"
+  ],
+  [
+   "✓ Enregistré — (.*)",
+   "✓ Saved — $1"
+  ],
+  [
+   "(\\d+) condition\\(s\\), (\\d+) puits, lignée (.*)",
+   "$1 condition(s), $2 wells, cell line $3"
+  ],
+  [
+   "(\\d+) puits de bord",
+   "$1 edge wells"
+  ],
+  [
+   "(\\d+) puits",
+   "$1 wells"
+  ],
+  [
+   "supposé (\\S+)",
+   "assumed $1"
+  ],
+  [
+   "(\\d+) plaque\\(s\\) précédente\\(s\\)",
+   "$1 previous plate(s)"
+  ],
+  [
+   "(\\d+) des (\\d+) conditions proposées ont été retrouvées dans la plaque",
+   "$1 of the $2 proposed conditions were found in the plate"
+  ],
+  [
+   "(\\d+) hors proposition",
+   "$1 outside the proposal"
+  ],
+  [
+   "(\\d+) non mesurée\\(s\\) : (.*)",
+   "$1 not measured: $2"
+  ],
+  [
+   "La dernière plate proposée concernait la lignée (.*) : pas de comparaison pour cette plaque\\.",
+   "The last proposed plate concerned cell line $1: no comparison for this plate."
+  ],
+  [
+   "Le modèle de la session est celui d'une autre lignée que (.*) : pas d'apport calculé\\.",
+   "The session's model is that of a different cell line than $1: no contribution computed."
+  ],
+  [
+   "(\\S+) / (\\d+) conditions faisables font mieux",
+   "$1 / $2 feasible conditions do better"
+  ],
+  [
+   "(\\d+) conditions mesurées",
+   "$1 measured conditions"
+  ],
+  [
+   "Efficacité de transfection : MAE (\\S+), couverture 90 % = (\\d+) %",
+   "Transfection efficiency: MAE $1, 90 % coverage = $2 %"
+  ],
+  [
+   "Toxicité : MAE (\\S+), couverture 90 % = (\\d+) %",
+   "Toxicity: MAE $1, 90 % coverage = $2 %"
+  ],
+  [
+   "Bilan de la plaque — lot (.*)",
+   "Plate assessment — batch $1"
+  ],
+  [
+   "Cartes avant / après — lot (.*)",
+   "Before / after maps — batch $1"
+  ],
+  [
+   "(.+) - (.+)",
+   "$1 - $2"
+  ]
+ ],
+ "glossaire": [
+  [
+   "LiON recalé",
+   "recalibrated LiON"
+  ],
+  [
+   "Forêt + ridge",
+   "Forest + ridge"
+  ],
+  [
+   "A priori d'effets",
+   "Effects prior"
+  ],
+  [
+   "Espèce",
+   "Species"
+  ],
+  [
+   "acétate",
+   "acetate"
+  ],
+  [
+   "Littérature",
+   "Literature"
+  ],
+  [
+   "toutes lignées confondues",
+   "all cell lines combined"
+  ]
+ ]
+}

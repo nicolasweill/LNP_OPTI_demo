@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Données de l'utilisateur : un dossier par projet (créé au premier lancement)
+projets/
+
+# Modèles de la littérature entraînés (régénérés, plusieurs dizaines de Mo)
+cache_modeles/
+
+# Sauvegardes locales
+sauvegardes/
+*.zip
+
+# Jeux de données de la littérature (LNPDB, LNP Atlas, custom dataset) : à déposer à la main
+donnees/litterature/
+donnees/ajouts_*.csv
+
+# Fichiers d'éditeur / système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*.xlsx
+
+runtime/
+dist/
